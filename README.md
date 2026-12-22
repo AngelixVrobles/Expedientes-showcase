@@ -1,17 +1,6 @@
-# Expedientes Legales
+<picture><source media="(max-width: 999px)" srcset="screenshots/portada-movil.svg"><img src="screenshots/portada.svg" width="100%" alt="Expedientes Legales. Cada bufete entra con su propia marca y sus datos aparte. Detrás hay un solo código para casos, clientes, juzgados, documentos y pagos. Hecho con Next.js, TypeScript, Prisma, PostgreSQL y Docker. En la imagen, se entra con la marca del Bufete Polanco &amp; Asociados, se ve el panel general y se abre el formulario de expediente nuevo."></picture>
 
-> Aplicación web para la gestión de expedientes legales en bufetes: clientes, juzgados, documentos, pagos y seguimiento de casos. Diseñada **white-label** para desplegarse por cliente con su propia marca.
-
-![Next.js](https://img.shields.io/badge/Next.js-000000?logo=next.js&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white)
-![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
-![Estado](https://img.shields.io/badge/estado-en%20producción-success)
-
-![Portada](screenshots/hero.png)
-
----
+En producción. El código es privado: ver [Sobre el código fuente](#sobre-el-código-fuente).
 
 ## Qué es
 

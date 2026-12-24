@@ -1,60 +1,97 @@
-<picture><source media="(max-width: 999px)" srcset="screenshots/portada-movil.svg"><img src="screenshots/portada.svg" width="100%" alt="Expedientes Legales. Cada bufete entra con su propia marca y sus datos aparte. Detrás hay un solo código para casos, clientes, juzgados, documentos y pagos. Hecho con Next.js, TypeScript, Prisma, PostgreSQL y Docker. En la imagen, se entra con la marca del Bufete Polanco &amp; Asociados, se ve el panel general y se abre el formulario de expediente nuevo."></picture>
+<picture><source media="(max-width: 999px)" srcset="screenshots/portada-movil.svg"><img src="screenshots/portada.svg" width="100%" alt="Expedientes Legales. Cada bufete entra con su propia marca y sus datos aparte. Detrás hay un solo código para casos, clientes, juzgados, documentos y pagos. Hecho con Next.js, TypeScript, Prisma, PostgreSQL y Docker. En la imagen, la app pasa del control de pagos a los reportes y termina en el panel general del bufete."></picture>
 
-En producción. El código es privado: ver [Sobre el código fuente](#sobre-el-código-fuente).
+Un caso dura meses y va dejando audiencias, plazos, escritos y cobros. Expedientes los guarda juntos, en un servidor del propio bufete.
 
-## Qué es
+Está en producción para Bufete Polanco & Asociados, que dio permiso para nombrarlo. El [código es privado](#mi-parte-y-el-código), y lo que se ve aquí es la app real con casos inventados.
 
-Sistema de gestión de expedientes legales para abogados y bufetes. Centraliza casos, clientes, juzgados, documentos y pagos en una sola plataforma, con seguimiento del estado de cada expediente. Pensado para entregarse a múltiples clientes: la marca (nombre, subtítulo, ubicación, ícono PWA) es configurable por despliegue.
+## Un recorrido por la app
 
-## Funcionalidades
+### El caso entero en una página
 
-- **Gestión de expedientes** con clientes, juzgados, documentos y seguimiento de casos.
-- **Registro de pagos** asociados a cada expediente.
-- **Generación de documentos / PDFs** y vista previa de archivos Word.
-- **Autenticación de usuarios** y perfiles.
-- **Marca configurable (white-label)** vía variables de entorno: login, manifest PWA y PDFs.
-- **PWA instalable** en Windows del abogado, con backend siempre disponible en VPS.
+El historial separa por color las audiencias, los plazos y los escritos. Al lado quedan los datos, los documentos y los pagos, y todo sale resumido en un PDF.
 
-## Stack tecnológico
+<picture><source media="(max-width: 999px)" srcset="screenshots/escena-caso-movil.svg"><img src="screenshots/escena-caso.svg" width="100%" alt="Un expediente de cobro de facturas a un hotel: a la izquierda, el historial con audiencias, plazos y escritos; a la derecha, los datos del caso y sus documentos."></picture>
 
-| Capa | Tecnologías |
-|------|-------------|
-| Frontend | Next.js, React, TypeScript, Tailwind, Radix UI |
-| Backend | Next.js (API routes), Prisma ORM |
-| Base de datos | PostgreSQL |
-| Documentos | jsPDF, jspdf-autotable, docx-preview |
-| Datos / tablas | TanStack Table |
-| Seguridad | NextAuth (sesiones), bcrypt |
-| Infraestructura | Docker + docker-compose (app + PostgreSQL + nginx HTTPS), VPS |
+### El mes del bufete, con todos los casos
 
-## Mi rol
+Audiencias, plazos, escritos y cobros caen en el mismo calendario. Los plazos y los pagos vencidos van en rojo.
 
-Diseño y desarrollo **full-stack**: modelo de datos (Prisma), backend, interfaz, generación de documentos, arquitectura white-label multi-cliente y despliegue con Docker en VPS con HTTPS.
+<picture><source media="(max-width: 999px)" srcset="screenshots/escena-calendario-movil.svg"><img src="screenshots/escena-calendario.svg" width="100%" alt="Calendario de diciembre con las audiencias, los plazos, las presentaciones y los pagos de todos los casos, cada tipo con su color."></picture>
 
-## Retos y aprendizajes
+### Qué se cobró y qué falta
 
-- **Arquitectura white-label**: una sola base de código que se despliega para distintos bufetes con marca propia inyectada en build-time.
-- **Despliegue auto-contenido**: `docker-compose` con migraciones automáticas al iniciar y PostgreSQL no expuesto a internet.
-- **Modelo de datos relacional** para expedientes ↔ clientes ↔ juzgados ↔ documentos ↔ pagos.
+Un pago se salda entero o por abonos, y la app lleva la cuenta de lo que queda. De cada cobro sale un recibo en PDF con espacio para las dos firmas.
 
-## Capturas
+<picture><source media="(max-width: 999px)" srcset="screenshots/escena-recibo-movil.svg"><img src="screenshots/escena-recibo.svg" width="100%" alt="A la izquierda, los pagos del expediente: total, cobrado y pendiente, con un abono parcial. A la derecha, el recibo en PDF que sale de uno de ellos, con el monto pagado y espacio para las firmas."></picture>
 
-> _Capturas reales del despliegue para un cliente, **Bufete Polanco & Asociados**, publicadas con su permiso. Los datos son de demostración: no aparece información real de casos._
+### Los escritos se abren en Word
 
-| Inicio de sesión (white-label) | Dashboard |
-|:---:|:---:|
-| ![Login](screenshots/login.png) | ![Dashboard](screenshots/dashboard.png) |
+Un abogado escribe en Word, no en el navegador. La app recuerda dónde está el archivo en su computadora y lo abre ahí mismo, con un botón.
 
-| Nuevo expediente | Juzgados |
-|:---:|:---:|
-| ![Nuevo expediente](screenshots/nuevo-expediente.png) | ![Juzgados](screenshots/juzgados.png) |
+<picture><source media="(max-width: 999px)" srcset="screenshots/escena-word-movil.svg"><img src="screenshots/escena-word.svg" width="100%" alt="El documento principal del caso, vinculado al archivo original de la computadora del abogado, con un botón para abrirlo en Word."></picture>
 
----
+### Cada bufete la ve como suya
 
-### Sobre el código fuente
+El nombre, el subtítulo y la ciudad se cambian con cuatro variables, y el logo con una imagen. Llegan a la entrada, al menú, a los recibos y al nombre con que se instala la app.
 
-El código fuente es **privado** por tratarse de software propietario / de cliente con datos sensibles (información legal). Disponible para revisión en entrevista o con acceso de solo lectura bajo solicitud.
+<picture><source media="(max-width: 999px)" srcset="screenshots/escena-marcas-movil.svg"><img src="screenshots/escena-marcas.svg" width="100%" alt="La misma pantalla de entrada con tres marcas: Bufete Polanco &amp; Asociados, Bufete Demo Legal y Estudio Jurídico Modelo. Cambian el logo y el nombre."></picture>
 
-### Contacto
+## Una instalación por bufete
 
-**Angelix Vásquez R.** · [GitHub](https://github.com/AngelixVrobles)
+El código es uno; los datos, nunca. Cada firma tiene su base, sus archivos y sus respaldos por separado.
+
+<picture><source media="(max-width: 999px)" srcset="screenshots/escena-despliegues-movil.svg"><img src="screenshots/escena-despliegues.svg" width="100%" alt="Un solo código en Next.js y Prisma alimenta la instalación de cada bufete. Cada una tiene su marca, su base PostgreSQL y sus documentos y respaldos, separados de los demás."></picture>
+
+## Decisiones técnicas
+
+<details>
+<summary><b>Una base de datos por bufete, no una para todos</b></summary>
+<br>
+
+Con una base compartida, un error en un filtro puede enseñarle a una firma los casos de otra. Con una por instalación ese error no existe, y si un cliente se va, se lleva su base completa.
+
+El coste es actualizar cada instalación por separado. Por eso la actualización es un solo comando.
+</details>
+
+<details>
+<summary><b>Un ayudante local para abrir Word</b></summary>
+<br>
+
+Un navegador no puede abrir un programa de la computadora. Lo hace por él un ayudante mínimo en Node, instalado en ella, que llama a Word o a Excel y rechaza cualquier archivo que no sea de Office.
+
+El coste es que se instala una vez en cada computadora, y hoy solo existe para macOS.
+</details>
+
+<details>
+<summary><b>PostgreSQL no tiene puerta a la calle</b></summary>
+<br>
+
+La base no publica ningún puerto: vive en la red interna de Docker y solo la app la alcanza. Lo único que atiende desde fuera es nginx, con HTTPS.
+</details>
+
+<details>
+<summary><b>Actualizar es un comando</b></summary>
+<br>
+
+El script trae los cambios, reconstruye la imagen y levanta los contenedores. Las migraciones pendientes se aplican al arrancar, antes de atender a nadie.
+</details>
+
+<details>
+<summary><b>El filtro por abogado vive en el servidor</b></summary>
+<br>
+
+Las listas, el calendario, los documentos y los pagos salen ya recortados a los casos del abogado que inició la sesión, sin depender de lo que esconda la pantalla. El administrador los ve todos y es el único que puede borrar un expediente o un cliente.
+</details>
+
+## Calidad y límites
+
+- TypeScript en modo estricto, con 11 tablas en Prisma y unas 30 rutas de API.
+- Los formularios se validan otra vez en el servidor con Zod, aunque ya hayan pasado por la pantalla.
+- Las contraseñas se guardan con bcrypt y la sesión caduca a las ocho horas.
+- Está pensado para la computadora del bufete, no para el teléfono.
+
+## Mi parte y el código
+
+Soy su único desarrollador: el modelo de datos, el servidor, la interfaz, la marca configurable y la instalación con Docker. El código es privado porque es de un cliente y maneja información de sus casos; lo puedo mostrar en una entrevista o dar acceso de solo lectura.
+
+[Angelix Vásquez R.](https://github.com/AngelixVrobles), desarrollador full-stack en República Dominicana.
